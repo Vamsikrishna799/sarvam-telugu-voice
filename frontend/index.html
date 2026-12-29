@@ -11,7 +11,7 @@
    there is never a flash of it; the heart cursor script confirms within
    3s or this safety timer hands the native cursor back. */
 (function(){try{
-  if(window.matchMedia("(hover: hover) and (pointer: fine)").matches&&localStorage.getItem("anvaya-elder")!=="1"){
+  if(false){ /* perf: native cursor stays */
     document.documentElement.classList.add("anvaya-cursor-on");
     window.__anvayaCursorBoot=setTimeout(function(){
       document.documentElement.classList.remove("anvaya-cursor-on");},3000);
@@ -6281,7 +6281,7 @@ var rafId=null,points=[],lastDotX=0,lastDotY=0,hasDot=false;
 var curFrame=null,curAvatar=null,labelSide="",propCache={},wasDrawing=false,lastMove=0;
 function setProp(k,v){if(propCache[k]!==v){propCache[k]=v;cursor.style.setProperty(k,v);}}
 
-function eligible(){return fineMQ.matches&&!document.body.classList.contains("elder");}
+function eligible(){return false; /* perf: native cursor, zero lag */}
 function sizeTrail(){
   var dpr=Math.min(window.devicePixelRatio||1,1.25); /* PERF trail canvas */
   trail.width=Math.round(window.innerWidth*dpr);
@@ -15125,7 +15125,7 @@ new MutationObserver(function(){threadsFix();missHome();}).observe(document.body
 /* background parallax + card tilt, purposeful, off elder/reduced/coarse */
 var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 var reduced=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(fine&&!reduced){
+if(false&&fine&&!reduced){ /* perf: bg parallax repaint off */
   var raf=0;
   document.addEventListener("pointermove",function(e){
     if(document.body.classList.contains("elder")||document.body.classList.contains("is-scrolling"))return;
@@ -18048,6 +18048,8 @@ window.AnvayaPerf={version:1};
 #letter .dismiss,.play-round,.big-play,.big-reply,.lang-chip,nav.main a,
 .gallery-card,.frame,.logo-arch,.faq summary .chev,.add-row .empty-arch{animation:none!important}
 #anvayaCursor .ac-heart-group,#anvayaCursor .ac-voice-bar{animation:none!important}
+#anvayaCursor,#anvayaTrail{display:none!important}
+html.anvaya-cursor-on,html.anvaya-cursor-on *{cursor:auto!important}
 </style>
 </body>
 </html>
