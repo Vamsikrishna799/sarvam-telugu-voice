@@ -84,12 +84,14 @@ _LOCAL_ORIGINS = [
     for host in ("127.0.0.1", "localhost")
     for port in (3000, 5173, 5500, 8000, 8080)
 ]
+_PAGES_ORIGINS = ["https://vamsikrishna799.github.io",
+                  "https://rohithyalla718-pixel.github.io"]
 _EXTRA_ORIGINS = [o.strip() for o in os.environ.get(
     "ANVAYA_CORS_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_LOCAL_ORIGINS + ["https://vamsikrishna799.github.io"] + _EXTRA_ORIGINS,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_origins=_LOCAL_ORIGINS + _PAGES_ORIGINS + _EXTRA_ORIGINS,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", access.SESSION_HEADER,
                    "X-World-Session", "Authorization"],
     expose_headers=["X-Anvaya-Mode", "X-Anvaya-Free-Remaining"],
@@ -148,6 +150,8 @@ from app.calendar_routes import router as _calendar_router  # noqa: E402
 app.include_router(_calendar_router)
 from app.final_routes import router as _final_router  # noqa: E402
 app.include_router(_final_router)
+from app.master_routes import router as _master_router  # noqa: E402
+app.include_router(_master_router)
 
 # --- Polished errors for the Living Family World -----------------------
 # Every /world error is {error: {title, message, retry}} — never raw
