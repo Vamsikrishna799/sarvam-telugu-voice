@@ -110,7 +110,6 @@ Unlock AI flow above.
 
 ## Team Anvaya
 
-- **Sai Gowtham (rocky)**
 - **Rohith Yalla**
 - **Yanamala Vishal**
 - **Palla Vamsi Krishna**
@@ -123,7 +122,7 @@ communicate, understand one another, and preserve what matters.*
 
 ## Sarvam products genuinely wired (7)
 
-Sarvam 105B, Saaras, Bulbul, Mayura / Sarvam Translate, Dictate, Document AI and Voice Agents. Each person's API key stays in their own browser/device only and is sent only to api.sarvam.ai.
+Sarvam 105B, Saaras, Bulbul, Mayura / Sarvam Translate, Dictate, Document AI and Voice Agents. Each person's API key stays only in the local backend's session memory — never in browser/device storage, files or logs — and is used only for calls to api.sarvam.ai.
 
 Live: https://vamsikrishna799.github.io/sarvam-telugu-voice/
 Repo: https://github.com/Vamsikrishna799/sarvam-telugu-voice
