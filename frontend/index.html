@@ -11,7 +11,7 @@
    there is never a flash of it; the heart cursor script confirms within
    3s or this safety timer hands the native cursor back. */
 (function(){try{
-  if(false){ /* perf: native cursor stays */
+  if(window.matchMedia("(hover: hover) and (pointer: fine)").matches&&localStorage.getItem("anvaya-elder")!=="1"){
     document.documentElement.classList.add("anvaya-cursor-on");
     window.__anvayaCursorBoot=setTimeout(function(){
       document.documentElement.classList.remove("anvaya-cursor-on");},3000);
@@ -98,7 +98,7 @@ body.evening #anvayaCursor .ac-glow{background:radial-gradient(closest-side,rgba
 body.elder #anvayaCursor{--ac-base:1.28}
 #anvayaCursor .ac-scale{position:absolute;left:-22px;top:-24px;width:44px;height:44px;
   transform:scale(var(--ac-base));
-  transition:transform .38s cubic-bezier(.34,1.45,.5,1)}
+  transition:transform .15s ease-out}
 body.elder #anvayaCursor .ac-glow{animation-duration:6s}
 body.elder #anvayaCursor .ac-heart-group{animation-duration:6s}
 body.elder #anvayaCursor .ac-voice-bar{animation-duration:4.5s}
@@ -6281,7 +6281,7 @@ var rafId=null,points=[],lastDotX=0,lastDotY=0,hasDot=false;
 var curFrame=null,curAvatar=null,labelSide="",propCache={},wasDrawing=false,lastMove=0;
 function setProp(k,v){if(propCache[k]!==v){propCache[k]=v;cursor.style.setProperty(k,v);}}
 
-function eligible(){return false; /* perf: native cursor, zero lag */}
+function eligible(){return fineMQ.matches&&!document.body.classList.contains("elder");}
 function sizeTrail(){
   var dpr=Math.min(window.devicePixelRatio||1,1.25); /* PERF trail canvas */
   trail.width=Math.round(window.innerWidth*dpr);
@@ -6467,6 +6467,7 @@ function applyHover(e){
 /* ----- listeners ----- */
 document.addEventListener("pointermove",function(e){
   if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
+  if(e.getCoalescedEvents){var ce=e.getCoalescedEvents();if(ce.length)e=ce[ce.length-1];}
   var wasActive=active;
   if(!active){activate(e.clientX,e.clientY);if(!active)return;}
   tx=e.clientX;ty=e.clientY;lastMove=performance.now();window.__anvayaLastMove=lastMove;
@@ -18048,8 +18049,7 @@ window.AnvayaPerf={version:1};
 #letter .dismiss,.play-round,.big-play,.big-reply,.lang-chip,nav.main a,
 .gallery-card,.frame,.logo-arch,.faq summary .chev,.add-row .empty-arch{animation:none!important}
 #anvayaCursor .ac-heart-group,#anvayaCursor .ac-voice-bar{animation:none!important}
-#anvayaCursor,#anvayaTrail{display:none!important}
-html.anvaya-cursor-on,html.anvaya-cursor-on *{cursor:auto!important}
+#anvayaTrail{display:none!important}
 </style>
 </body>
 </html>
