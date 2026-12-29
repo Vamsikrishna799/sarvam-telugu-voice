@@ -109,6 +109,7 @@ local checklist.
 
 ## Team Anvaya
 
+- **Sai Gowtham (rocky)**
 - **Rohith Yalla**
 - **Yanamala Vishal**
 - **Palla Vamsi Krishna**
