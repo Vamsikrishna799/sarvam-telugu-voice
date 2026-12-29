@@ -6054,7 +6054,7 @@ syncA11y();
 if(small.addEventListener)small.addEventListener("change",syncA11y);
 var fine=window.matchMedia("(hover: hover) and (pointer: fine)");
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-if(!fine.matches||reduced.matches){staticPose();return;}
+staticPose();return; /* perf: parallax off */
 
 var mx=0,my=0,cx=0,cy=0;
 window.addEventListener("pointermove",function(e){
@@ -6136,7 +6136,7 @@ function staticPose(){
 }
 var fine=window.matchMedia("(hover: hover) and (pointer: fine)");
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-if(!fine.matches||reduced.matches){staticPose();return;}
+staticPose();return; /* perf: parallax off */
 var mx=0,my=0,cx=0,cy=0;
 window.addEventListener("pointermove",function(e){
   if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
@@ -6309,7 +6309,7 @@ function deactivate(){
   if(rafId){cancelAnimationFrame(rafId);rafId=null;}
 }
 function frame(now){
-  rafId=null;
+  rafId=null;return; /* perf: cursor direct on pointermove */
   if(!active)return;
   /* Day 2.1: the heart IS the pointer — position is set directly
      on pointermove and here, with no lerp/spring lag at all. Only
@@ -6567,7 +6567,7 @@ var WOBBLE=BTN+",.gallery-card,.frame,.bg-card";
 var FLOAT=BTN+",.gallery-card,.frame,.logo-arch,.faq summary .chev,.add-row .empty-arch";
 var fine=window.matchMedia("(hover: hover) and (pointer: fine)");
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-function lively(){return fine.matches&&!reduced.matches&&
+function lively(){return false&&fine.matches&&!reduced.matches&&
   !document.body.classList.contains("elder");}
 
 /* staggered float phases — nothing bobs in unison */
@@ -7035,7 +7035,7 @@ body.elder .gallery-card{transform:rotate(var(--card-rot,0deg))}
 "use strict";
 var fine=window.matchMedia("(hover: hover) and (pointer: fine)");
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-function lively(){return fine.matches&&!reduced.matches&&
+function lively(){return false&&fine.matches&&!reduced.matches&&
   !document.body.classList.contains("elder");}
 
 var TILT=".hero-copy,.sec-head,.maker,.journey,.digest li,.family-list,"+
@@ -17716,7 +17716,7 @@ var BTN='button,.btn,.soft-btn,[role="button"]';
 var CARD='.fx-card,.master-card,.memory-card,.wsh-card,.hm-card,.hc-card,.kept-card,.access-card,.elder-card,.cm-msg.vc-card,.ln-card,.fix-album,.gallery-card';
 /* never pull these: draggable notification bubble, panel edge bars, Anvi avatar */
 var SKIP='.notif-bubble,.panel-edge-btn,.anvi-3d,#anvayaCursor';
-function enabled(){return fine.matches&&!reduced.matches&&
+function enabled(){return false&&fine.matches&&!reduced.matches&&
  !document.body.classList.contains("elder");}
 var states=[],raf=0;
 function activate(el,kind){
@@ -18042,5 +18042,12 @@ window.AnvayaPerf={version:1};
 </script>
 <!-- /PERF-OPT -->
 
+<style id="perf-smooth">
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.btn,.soft-btn,.chip,.prompt,.toggle,.gallery-filter,.x-btn,.modal-nav,#toTop,
+#letter .dismiss,.play-round,.big-play,.big-reply,.lang-chip,nav.main a,
+.gallery-card,.frame,.logo-arch,.faq summary .chev,.add-row .empty-arch{animation:none!important}
+#anvayaCursor .ac-heart-group,#anvayaCursor .ac-voice-bar{animation:none!important}
+</style>
 </body>
 </html>
