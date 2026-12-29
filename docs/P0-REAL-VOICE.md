@@ -5,7 +5,7 @@
 - **Database: SQLite file** (`ANVAYA_DB_PATH`, default `backend/data/anvaya.db`) — persistent families, members, hashed auth tokens, hashed single-use invitations (expiry + revoke), messages, transcripts, translations.
 - **Media: local disk** (`ANVAYA_MEDIA_DIR`, default `backend/data/media`) — original voice files, served only to sender/recipient with a valid token, `Cache-Control: private, no-store`.
 - **Sarvam:** existing adapters — Saaras `saaras:v4` transcript, Mayura `mayura:v1` (Urdu: sarvam-translate) translation, Bulbul `bulbul:v4-flash` optional generated speech (no Urdu voice → browser fallback label). Key from visitor session (`/access/key`, server memory) or server env `SARVAM_API_KEY`. No key in frontend/DB/logs. Without a key, live steps return honest 503 — original message stays safe, nothing is faked.
-- **Production later:** Postgres + object storage (e.g. Supabase) + HTTPS hosting with a persistent volume. That needs Sai's provider account/credentials and a host — not configured here, and SQLite/local-disk must not be treated as multi-instance production.
+- **Production later:** Postgres + object storage (e.g. Supabase) + HTTPS hosting with a persistent volume. That needs Krishna's provider account/credentials and a host — not configured here, and SQLite/local-disk must not be treated as multi-instance production.
 
 ## Environment variables
 See `.env.example`: `SARVAM_API_KEY` (optional server key), `ANVAYA_DB_PATH`, `ANVAYA_MEDIA_DIR`, `ANVAYA_TOKEN_DAYS`, `ANVAYA_CORS_ORIGINS` (deployed frontend origins, comma-separated).
@@ -24,4 +24,4 @@ See `.env.example`: `SARVAM_API_KEY` (optional server key), `ANVAYA_DB_PATH`, `A
 ## Known limits
 - Auth token in browser localStorage (hashed server-side, expiry, logout revokes). HttpOnly cookie needs same-site hosting — do that in production.
 - No push/realtime yet: recipient uses Refresh inbox (polling can be added). No OTP/magic-link; invitation code is the join secret — share privately.
-- Live Sarvam success needs a real key test on Sai's devices; tests mock the adapter boundary.
+- Live Sarvam success needs a real key test on Krishna's devices; tests mock the adapter boundary.

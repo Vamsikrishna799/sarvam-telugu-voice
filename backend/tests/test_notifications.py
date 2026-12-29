@@ -9,7 +9,7 @@ def ctx(tmp_path, monkeypatch):
     monkeypatch.delenv("ANVAYA_VAPID_PRIVATE_KEY", raising=False)
     from app.main import app
     a, b = TestClient(app), TestClient(app)
-    sai = a.post("/p0/families", json={"family_name": "F", "name": "Sai"}).json()
+    sai = a.post("/p0/families", json={"family_name": "F", "name": "Krishna"}).json()
     ah = {"Authorization": "Bearer " + sai["token"]}
     code = a.post("/p0/invitations", json={}, headers=ah).json()["code"]
     amma = b.post("/p0/join", json={"code": code, "name": "Lakshmi", "relationship": "Mother"}).json()
@@ -36,7 +36,7 @@ def test_message_notifies_recipient_only_private_dedupe_history(ctx):
     hist = b.get("/notifications/history", headers=bh).json()
     assert hist["unread"] == 1 and len(hist["notifications"]) == 1
     n = hist["notifications"][0]
-    assert "Sai" in n["title"] and secret not in n["body"] and secret not in n["title"]  # private by default
+    assert "Krishna" in n["title"] and secret not in n["body"] and secret not in n["title"]  # private by default
     assert a.get("/notifications/history", headers=ah).json()["unread"] == 0  # sender not notified
     # dedupe: same dedupe_key again -> no second notification
     from app.services import notifications, p0

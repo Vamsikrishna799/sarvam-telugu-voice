@@ -16,7 +16,7 @@ credentials used. Mocked-provider tests are labelled as such below.**
   push subscribe/dedupe/recipient-only (mocked delivery), SQLite
   persistence across connections + Postgres SQL translation.
 - Frontend: `node --check` OK (anvi3d.js, sw.js). No frontend test suite
-  exists; mobile/desktop/console feel unverified on Sai's devices.
+  exists; mobile/desktop/console feel unverified on Krishna's devices.
 - Secret scan: clean (no key/token/private-key patterns; `.env.example`
   placeholders only). Local `backend/data/anvaya.db` exists in build dir
   (not a git repo here; root `.gitignore` on GitHub covers `*.db`, media,
@@ -59,14 +59,14 @@ credentials used. Mocked-provider tests are labelled as such below.**
   `backend/scripts/migrate_sqlite_to_postgres.py`.
 
 ## Critical blockers before real families (not hackathon demo)
-1. Live proof pending: Sai's Sarvam key (AI/voice/cloning), 2-device
+1. Live proof pending: Krishna's Sarvam key (AI/voice/cloning), 2-device
    family test, live push (VAPID + phone), live Postgres/S3.
 2. Render free = ephemeral disk → data loss on restart/redeploy until
    Postgres+S3 (or paid disk) configured.
 3. Push endpoint allowlist (SSRF-lite above) + HttpOnly cookie tokens.
 4. Digest scheduler is run-due endpoint, not a real cron yet.
 
-## Exact remaining manual steps (Sai)
+## Exact remaining manual steps (Krishna)
 1. Approve push of Phase 1+2+Anvi+notifications+storage to GitHub
    (secret scan + `.gitignore` re-check in same push; rollback `ec241ba`).
 2. Render env: set vars above (key/VAPID/Postgres/S3 in dashboard only).
@@ -75,5 +75,5 @@ credentials used. Mocked-provider tests are labelled as such below.**
    worker scope on Pages subpath.
 5. Tomorrow: manual voice + 2-device + push test with real key.
 
-Verdict: **READY TO DEPLOY (hackathon) after Sai approval; NOT yet
+Verdict: **READY TO DEPLOY (hackathon) after Krishna approval; NOT yet
 production for real families** until blockers 1–3 are closed.

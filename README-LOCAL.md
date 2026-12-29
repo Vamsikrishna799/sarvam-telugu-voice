@@ -34,7 +34,7 @@ Inko terminal lo frontend serve cheyyi (Option A laga).
 
 ## Modes
 
-- **Free Preview**: key ledu. Sample family (son = Sai), simulated
+- **Free Preview**: key ledu. Sample family (son = Krishna), simulated
   help clear ga label tho. Backend unte free live moments limit undi.
 - **Unlock AI**: header / hero / companion lo button → nee Sarvam key
   paste cheyyi → Connect & Verify.

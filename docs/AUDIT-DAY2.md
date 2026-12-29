@@ -56,7 +56,7 @@ Live Sarvam is **not** tested yet (no key in this environment).
 
 ## Day 2.1 — Elder simple home, cursor lag fix, 10 languages (26 Dec 2026)
 
-Sai's ask implemented locally only. No GitHub push, no X post, no public
+Krishna's ask implemented locally only. No GitHub push, no X post, no public
 link, Space untouched by this build.
 
 ### Elder Mode
@@ -132,18 +132,18 @@ link, Space untouched by this build.
   `/questions/next` native script for ur/or/ml/bn/gu, page 200,
   **12/12 images 200**. Servers stopped after.
 
-### Still unverified (only Sai's laptop / a key can prove)
+### Still unverified (only Krishna's laptop / a key can prove)
 - Real cursor feel, elder readability, background continuity visually.
-- TTS voices per language in Sai's Chrome (especially Urdu/Odia voices
+- TTS voices per language in Krishna's Chrome (especially Urdu/Odia voices
   may not be installed; browser then uses a fallback voice).
 - Live Sarvam: Saaras transcription, 105B extraction, Bulbul audio in
   any language (no key here). Urdu Bulbul absence is from docs, not a
   live test.
-- Microphone recording in Sai's Chrome (elder reply + memory maker).
+- Microphone recording in Krishna's Chrome (elder reply + memory maker).
 
-### Correction (Sai, 26 Dec): Elder = full content, simple presentation
+### Correction (Krishna, 26 Dec): Elder = full content, simple presentation
 
-Sai corrected the Day 2.1 interpretation: Elder Mode was made too simple.
+Krishna corrected the Day 2.1 interpretation: Elder Mode was made too simple.
 Elders also want memories and to see everything; "valla emotions ki
 respect ivvali and convenience ga undali" — respect elders' emotions and
 keep it convenient. Hiding all sections was wrong. Now: elder home stays
@@ -170,6 +170,6 @@ animation none / transition 0s, native cursor, Listen 32/104, gallery
 filter 24/68, jump 28/88, modal opens/closes in Elder with 88px nav /
 76px close, te + ur switch elder heading/jump/gallery text + lang/dir,
 back to Normal restores, 0 JS errors); local servers `/health` demo,
-page 200, 12/12 images 200, servers stopped. Still only Sai's laptop can
+page 200, 12/12 images 200, servers stopped. Still only Krishna's laptop can
 prove: elder readability/comfort, background continuity visually,
 per-language TTS voices, microphone, live Sarvam.

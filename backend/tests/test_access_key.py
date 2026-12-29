@@ -1,6 +1,6 @@
 """Session-only API-key access tests. Everything Sarvam is mocked —
 no real key, no network, no .env. Live validation can only be proven
-with a real key on Sai's laptop."""
+with a real key on Krishna's laptop."""
 
 import time
 from types import SimpleNamespace

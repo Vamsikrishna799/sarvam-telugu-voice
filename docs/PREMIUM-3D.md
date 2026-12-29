@@ -6,7 +6,7 @@ Living World foundation (`backup-living-world-20261226`) was restored into
 `build-day2`: Family Threads, avatar (eyes track; no breathing/tilting;
 tutorial pointing), Unlock AI key memory, speak/hear/Companion voice,
 Elder Mode, 10 languages, equal importance, no model names in UI, demo
-son Sai, left sidebar shell + right panel + Explore, and the `/world/*`
+son Krishna, left sidebar shell + right panel + Explore, and the `/world/*`
 security backend. Verified by the existing acceptance suites (below).
 
 ## Family Door — cinematic Three.js entry (`frontend/features-src/door3d.js/.css`)
@@ -89,5 +89,5 @@ security backend. Verified by the existing acceptance suites (below).
   backend runs locally or the user pastes their own key in Unlock AI.
 - 3D door needs internet for the Three.js CDN on first door show;
   otherwise the premium CSS fallback is used automatically.
-- Real-key voice, mic and avatar feel remain unverified on Sai's
+- Real-key voice, mic and avatar feel remain unverified on Krishna's
   Windows Chrome; identity/search store is demo, not production auth.

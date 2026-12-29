@@ -8,7 +8,7 @@ class Fake(ai.Provider):
         return {"reply":"## Summary\nFinding [1].\n## Analysis\nAI analysis.","model":self.model,"provider":self.name}
 
 def _member(c):
-    r=c.post("/p0/families",json={"family_name":"F","name":"Sai"});assert r.status_code==201
+    r=c.post("/p0/families",json={"family_name":"F","name":"Krishna"});assert r.status_code==201
     return {"Authorization":"Bearer "+r.json()["token"]}
 
 def test_research_report_export_refine_agent(tmp_path,monkeypatch):

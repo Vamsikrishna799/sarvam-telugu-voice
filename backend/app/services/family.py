@@ -7,7 +7,7 @@ circles, capabilities and suggestions are presented as equals the
 user may pick from, skip, or ignore entirely.
 
 This is a clearly labelled DEMO store. All seeded people are
-fictional examples (grandparents, parents, two siblings — Sai and
+fictional examples (grandparents, parents, two siblings — Krishna and
 his sister — three cousins, an uncle, plus aunt / child / guardian
 examples). State lives only in server memory for the life of the
 process; nothing is persisted, no secrets are held, and no real
@@ -229,7 +229,7 @@ def _seed() -> dict:
                 "Hyderabad", "te-IN", ["cricket", "old photographs"]),
         _member("amma", "Amma (example)", "mother", "parent",
                 "Hyderabad", "te-IN", ["cooking", "temple visits", "songs"]),
-        _member("sai", "Sai", "self / son / brother", "self",
+        _member("sai", "Krishna", "self / son / brother", "self",
                 "Hyderabad", "te-IN", ["building apps", "music", "movies"]),
         _member("sister", "Keerthi (example)", "sister", "sibling",
                 "Bengaluru", "te-IN", ["painting", "childhood games"]),
@@ -336,7 +336,7 @@ def _seed() -> dict:
     items = [
         item("item-sai-private-journal", "sai", "journal",
              "A quiet note to myself (example)",
-             "Private journal entry. Only Sai can ever see this.",
+             "Private journal entry. Only Krishna can ever see this.",
              "private", [], None, None),
         item("item-sister-private-draft", "sister", "draft",
              "Words I am still shaping (example)",
@@ -344,7 +344,7 @@ def _seed() -> dict:
              "private", [], None, None),
         item("item-thatha-radio-story", "thatha", "story",
              "The old radio on festival mornings (example)",
-             "Thatha's story, shared with Sai and his sister.",
+             "Thatha's story, shared with Krishna and his sister.",
              "members", ["sai", "sister"], None,
              "Keep this story for my grandchildren."),
         item("item-cousins-photo-plan", "cousin-ananya", "activity",
@@ -364,11 +364,11 @@ def _seed() -> dict:
         item("item-uncle-tradition", "uncle-ravi", "tradition",
              "How our family welcomes the new year (example)",
              "Uncle's account of a family tradition, shared with "
-             "Sai and his sister.",
+             "Krishna and his sister.",
              "members", ["sai", "sister"], None,
              "Pass the tradition on, in my own words."),
         item("item-revoked-example", "sai", "memory",
-             "A memory Sai chose to unshare (example)",
+             "A memory Krishna chose to unshare (example)",
              "This was shared once and then revoked by its owner, "
              "so no one else can see it now.",
              "members", ["cousin-arjun"], None,

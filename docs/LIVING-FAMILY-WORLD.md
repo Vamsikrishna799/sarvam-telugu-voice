@@ -24,4 +24,4 @@ Hosted page: demo/free-preview, paste own key in Unlock AI for live.
 
 ## Tests
 Backend pytest 150 passed. Frontend world 60/60, family 38/38. i18n world 141 strings x 9 languages 0 missing. Elder zero-animation, mobile overflow 0, page errors 0 in harness.
-Known: test_features.py stale assertions pre-existing; real-key/mic/voices/avatar feel unverified on Sai's Windows Chrome; identity/search store demo (not production multi-user auth/DB); QR placeholder not scannable.
+Known: test_features.py stale assertions pre-existing; real-key/mic/voices/avatar feel unverified on Krishna's Windows Chrome; identity/search store demo (not production multi-user auth/DB); QR placeholder not scannable.

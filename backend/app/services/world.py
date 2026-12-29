@@ -123,7 +123,7 @@ def _seed_members() -> dict:
          ["cricket", "old photographs"]),
         ("amma", "Amma (example)", "mother", "te-IN",
          ["cooking", "temple visits", "songs"]),
-        ("sai", "Sai", "self / son / brother", "te-IN",
+        ("sai", "Krishna", "self / son / brother", "te-IN",
          ["building apps", "music", "movies"]),
         ("sister", "Keerthi (example)", "sister", "te-IN",
          ["painting", "childhood games"]),
@@ -210,7 +210,7 @@ def _seed_items() -> list[dict]:
         _item("w-voice-thatha", "voice",
               "Thatha's voice: the village well (example)",
               "A two-minute voice memory about the village well, "
-              "shared with Sai and Keerthi.",
+              "shared with Krishna and Keerthi.",
               "thatha", "members", "2025-02-02T17:00:00+00:00",
               ["voice", "village", "well", "గొంతు", "ఊరు", "బావి"],
               recipients=["sai", "sister"]),
@@ -243,7 +243,7 @@ def _seed_items() -> list[dict]:
         _item("w-msg-sai-private", "messages",
               "Draft message I never sent (example)",
               "Private draft with the unique word quietharbor — "
-              "only Sai may ever find this.",
+              "only Krishna may ever find this.",
               "sai", "private", "2025-12-01T22:00:00+00:00",
               ["quietharbor", "draft", "private"]),
         _item("w-letter-uncle", "letters",
@@ -256,7 +256,7 @@ def _seed_items() -> list[dict]:
         _item("w-letter-aunt", "letters",
               "Lakshmi Attayya's festival letter (example)",
               "Aunt describes the festival kitchen of her "
-              "childhood, sent to Sai and Keerthi.",
+              "childhood, sent to Krishna and Keerthi.",
               "aunt-lakshmi", "members", "2025-10-18T10:00:00+00:00",
               ["letter", "festival", "kitchen", "ఉత్తరం", "అత్తయ్య"],
               recipients=["sai", "sister"]),
@@ -369,7 +369,7 @@ def _seed_store() -> dict:
             "device-sai-phone-demo": {
                 "id": "device-sai-phone-demo", "member_id": "sai",
                 "family_id": DEMO_FAMILY_ID,
-                "label": "Sai's phone (demo)", "platform": "demo",
+                "label": "Krishna's phone (demo)", "platform": "demo",
                 "status": "active",
                 "created_at": "2025-01-05T09:05:00+00:00",
                 "last_seen_at": "2025-01-05T09:05:00+00:00",

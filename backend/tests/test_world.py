@@ -57,7 +57,7 @@ def assert_polished_error(response, status):
     return body["error"]
 
 
-def create_family(name="Sai", family_name="Our Home"):
+def create_family(name="Krishna", family_name="Our Home"):
     r = client.post("/world/families", json={
         "family_name": family_name, "creator_name": name,
         "relationship": "son", "language": "te-IN"})
@@ -110,7 +110,7 @@ def test_create_family_returns_profile_and_demo_session():
     assert body["demo"] is True
     assert body["family_id"] and body["member_id"]
     assert body["session_token"].startswith("demo_")
-    assert body["profile"]["name"] == "Sai"
+    assert body["profile"]["name"] == "Krishna"
     assert body["profile"]["relationship"] == "son"
     assert body["profile"]["language"] == "te-IN"
     assert body["profile"]["language_name"] == "Telugu"
@@ -137,17 +137,17 @@ def test_demo_identity_persists_to_json_without_raw_token(
     world.reset_world_store(fresh_world_store, load_existing=True)
     restored = client.get(f"/world/session/{body['session_token']}")
     assert restored.status_code == 200, restored.text
-    assert restored.json()["profile"]["name"] == "Sai"
+    assert restored.json()["profile"]["name"] == "Krishna"
     profiles = client.get(
         f"/world/families/{body['family_id']}/profiles").json()
-    assert [p["name"] for p in profiles["profiles"]] == ["Sai"]
+    assert [p["name"] for p in profiles["profiles"]] == ["Krishna"]
 
 
 def test_create_family_validation_errors_are_polished():
     assert_polished_error(client.post("/world/families", json={
         "family_name": "Home"}), 422)
     assert_polished_error(client.post("/world/families", json={
-        "family_name": "Home", "creator_name": "Sai",
+        "family_name": "Home", "creator_name": "Krishna",
         "relationship": "son", "language": "xx-IN"}), 422)
     assert_polished_error(client.post(
         "/world/families", content="not json",
@@ -260,7 +260,7 @@ def test_shared_device_profiles_expose_names_only():
     join(inv["code"])
     body = client.get(
         f"/world/families/{creator['family_id']}/profiles").json()
-    assert {p["name"] for p in body["profiles"]} == {"Sai", "Amma"}
+    assert {p["name"] for p in body["profiles"]} == {"Krishna", "Amma"}
     for profile in body["profiles"]:
         # Name / relationship / avatar initial (+ id to switch to).
         assert set(profile) == {"member_id", "name", "relationship",
@@ -465,7 +465,7 @@ def test_search_private_items_only_for_owner():
 
 
 def test_search_member_shared_items_only_for_recipients():
-    # Thatha's voice memory is shared with Sai + Keerthi only.
+    # Thatha's voice memory is shared with Krishna + Keerthi only.
     for viewer in ("thatha", "sai", "sister"):
         assert "w-voice-thatha" in result_ids(search(
             q="village well", member_id=viewer, type="voice"))
@@ -480,7 +480,7 @@ def test_search_member_shared_items_only_for_recipients():
 
 def test_search_never_shows_other_families_members():
     creator = create_family(name="Zoyaunique")
-    # Sai (seeded demo family) cannot find another family's member.
+    # Krishna (seeded demo family) cannot find another family's member.
     assert search(q="Zoyaunique", member_id="sai",
                   type="members")["total"] == 0
     assert search(q="Zoyaunique")["total"] == 0

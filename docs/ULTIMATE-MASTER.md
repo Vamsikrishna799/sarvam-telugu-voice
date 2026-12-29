@@ -38,7 +38,7 @@ preview + explicit Apply (cancel/edit/reset; design never changes).
 | Backend | FastAPI (`backend/app/main.py`, 1,786 lines) + services (emotion 2,336; world 1,436; family 966; sarvam 727; access 317). `requirements.txt`: fastapi, uvicorn, python-multipart, python-dotenv, `sarvamai>=0.1.52`. In-memory stores — no database. |
 | Sarvam (live) | Saaras `saaras:v4` (STT, all 10 languages incl. Urdu), Sarvam `sarvam-105b-conversations` (extraction + Companion), Mayura `mayura:v1` (translation; `sarvam-translate:v1` for Urdu), Bulbul `bulbul:v4-flash` (TTS; **Urdu not supported** → labelled browser-voice fallback). Model names stay in code, never in UI. |
 | Images | 12 original WebP illustrations, 1.21 MB total — see `ORIGINAL-IMAGES.md`. |
-| Tests | Backend pytest suites + frontend `features-src/test_*.py` acceptance checks. Code evidence only — not proof on Sai's device. |
+| Tests | Backend pytest suites + frontend `features-src/test_*.py` acceptance checks. Code evidence only — not proof on Krishna's device. |
 
 Note: `docs/ARCHITECTURE.md` still describes a "Next.js experience" —
 that was the Day-1 blueprint aspiration, **not** the built stack.
@@ -51,7 +51,7 @@ This doc supersedes it on stack facts.
 | **Stay vanilla (current)** | Zero build, one file anyone can open/serve statically, door 3D already works, Elder/reduced-motion paths already correct, no dependency or version risk before 30 Dec. | 2.4 MB single file is hard to navigate; i18n for 10 languages inflates it; hand-rolled motion must be maintained by hand; no component reuse. | **Keep for the hackathon.** The risks are known and already mitigated (inject.py sources, tests). |
 | React + React Three Fiber | Declarative 3D, component model, ecosystem (drei etc.). | Full rewrite of a design-locked, tested UI; bundler + node_modules; R3F only replaces the *door* scene (the one 3D surface, already lazy + disposed); every Elder/i18n/cursor behaviour must be re-proven. Days of work, deadline is 30 Dec. | **No.** Revisit only post-hackathon if Anvaya becomes a maintained product. |
 | Framer Motion | Polished spring/layout animations. | React-only — same rewrite problem. Current CSS/rAF motion already covers wobble buttons, reveals, parallax, spatial modal entrances with one easing language `cubic-bezier(.22,.8,.3,1)`. | **No.** Nothing Framer does is missing enough to justify React. |
-| Lenis (smooth scroll) | Buttery scroll feel; has a vanilla build, so technically addable. | Fights native scroll expectations, Elder Mode, reduced-motion, find-in-page, anchor jumps and low-end phones; Anvaya's homepage is deliberately short — there is little scroll to smooth. Risk of the "corporate long page" feel Sai already rejected. | **No.** Short page + native scroll is a feature here, especially for elders. |
+| Lenis (smooth scroll) | Buttery scroll feel; has a vanilla build, so technically addable. | Fights native scroll expectations, Elder Mode, reduced-motion, find-in-page, anchor jumps and low-end phones; Anvaya's homepage is deliberately short — there is little scroll to smooth. Risk of the "corporate long page" feel Krishna already rejected. | **No.** Short page + native scroll is a feature here, especially for elders. |
 
 Honest summary: the fashionable stack would mostly re-implement what
 already works, at rewrite risk, for one 3D door. Vanilla + lazy Three.js
@@ -146,8 +146,8 @@ a labelled browser-voice fallback, stated in UI, never hidden.
 
 1. **Not live-tested end-to-end.** Backend Sarvam wiring (Saaras → 105B →
    Bulbul, Mayura, vision) exists and is unit-tested, but a real key
-   round-trip on Sai's device is unverified. Mic, voices, load feel,
-   header/colours/length and Companion Apply await Sai's verdict.
+   round-trip on Krishna's device is unverified. Mic, voices, load feel,
+   header/colours/length and Companion Apply await Krishna's verdict.
 2. **No persistence.** Backend stores are in-memory; demo state is
    `localStorage`. Restart = seeded examples again. No database, no
    accounts, no real multi-device family sync yet.

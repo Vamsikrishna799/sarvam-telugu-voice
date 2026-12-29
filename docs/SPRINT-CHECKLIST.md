@@ -13,7 +13,7 @@ Live checked: Render /health ok, /p0/status real_family:true; sarvam_configured:
 - Eighth experience implemented: **🏠 Days to Home** — homecoming countdown + wishes, in mobile More sheet + desktop nav, localStorage, copy share preview, nothing auto-sent, honest local-only label. Files: frontend/index.html (SPRINT-EIGHTH-EXPERIENCE block), backend/tests/test_sprint_homecoming.py
 
 ## Incomplete / blockers
-- Live Sarvam key test (Sai adds key in Render/in-app), 2-device proof, phone verdict on mobile fix
+- Live Sarvam key test (Krishna adds key in Render/in-app), 2-device proof, phone verdict on mobile fix
 - Render free ephemeral storage; Postgres/S3/VAPID not configured (free-only constraint)
 - Push endpoint allowlist, HttpOnly cookie tokens, digest cron, HSTS/CSP
 - Days to Home family sync (currently device-local, labelled)
@@ -22,5 +22,5 @@ Live checked: Render /health ok, /p0/status real_family:true; sarvam_configured:
 - Full backend suite in fresh venv: **196 passed** (was 191 + 3 mobile + 2 homecoming)
 
 ## Next highest priority
-1. Sai phone check mobile + Days to Home, then approve consolidated push
+1. Krishna phone check mobile + Days to Home, then approve consolidated push
 2. Add Sarvam key + 2-device live voice test

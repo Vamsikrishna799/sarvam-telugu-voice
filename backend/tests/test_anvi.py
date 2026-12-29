@@ -9,7 +9,7 @@ def clients(tmp_path,monkeypatch):
     return TestClient(app),TestClient(app)
 def test_anvi_family_and_draft(clients):
     a,b=clients
-    sai=a.post("/p0/families",json={"family_name":"F","name":"Sai","relationship":"Son"}).json()
+    sai=a.post("/p0/families",json={"family_name":"F","name":"Krishna","relationship":"Son"}).json()
     ah={"Authorization":"Bearer "+sai["token"]}
     code=a.post("/p0/invitations",json={},headers=ah).json()["code"]
     amma=b.post("/p0/join",json={"code":code,"name":"Lakshmi","relationship":"Mother"}).json()
@@ -33,7 +33,7 @@ def test_anvi_voice_pipeline_mocked(clients,monkeypatch):
     monkeypatch.setattr(sarvam,"translate_with_mayura",lambda *a,**k:{"translated_text":"Amma annaru"})
     monkeypatch.setattr(sarvam,"read_aloud_with_bulbul",lambda *a,**k:b"RIFFfake")
     a,b=clients
-    sai=a.post("/p0/families",json={"family_name":"F","name":"Sai","relationship":"Son"}).json()
+    sai=a.post("/p0/families",json={"family_name":"F","name":"Krishna","relationship":"Son"}).json()
     ah={"Authorization":"Bearer "+sai["token"]}
     code=a.post("/p0/invitations",json={},headers=ah).json()["code"]
     amma=b.post("/p0/join",json={"code":code,"name":"Lakshmi","relationship":"Mother"}).json()

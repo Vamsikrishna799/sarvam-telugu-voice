@@ -4,7 +4,7 @@ def test_sqlite_fallback_and_persistence(tmp_path,monkeypatch):
     monkeypatch.delenv("DATABASE_URL",raising=False)
     monkeypatch.setenv("ANVAYA_DB_PATH",str(tmp_path/"a.db")); monkeypatch.setenv("ANVAYA_MEDIA_DIR",str(tmp_path/"m"))
     assert db.backend_name()=="sqlite" and storage.backend_name()=="local"
-    a=p0.create_family("Fam","Sai"); b=p0.create_family("Other","X")
+    a=p0.create_family("Fam","Krishna"); b=p0.create_family("Other","X")
     inv=p0.create_invite(p0.auth(a["token"])); j=p0.join(inv["code"],"Amma")
     m=p0.create_message(p0.auth(a["token"]),j["member"]["id"],"voice",audio=b"hello-audio",mime="audio/webm")
     # restart = fresh connections

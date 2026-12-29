@@ -8,7 +8,7 @@ def fam(tmp_path, monkeypatch):
     monkeypatch.delenv("SARVAM_API_KEY", raising=False)
     from app.main import app
     c = TestClient(app)
-    sai = c.post("/p0/families", json={"family_name":"F","name":"Sai","relationship":"Son"}).json()
+    sai = c.post("/p0/families", json={"family_name":"F","name":"Krishna","relationship":"Son"}).json()
     ah = {"Authorization": "Bearer " + sai["token"]}
     def join(name, rel):
         code = c.post("/p0/invitations", json={}, headers=ah).json()["code"]
@@ -16,7 +16,7 @@ def fam(tmp_path, monkeypatch):
         return j, {"Authorization": "Bearer " + j["token"]}
     amma, bh = join("Amma", "Mother")
     anna, ch = join("Anna", "Brother")
-    # Sai<->Amma private; Anna must never see it
+    # Krishna<->Amma private; Anna must never see it
     c.post("/p0/messages", headers=bh, data={"recipient_id":sai["member"]["id"],
            "kind":"text","body":"Sunday biryani at home, secret recipe"})
     c.post("/p0/messages", headers=ah, data={"recipient_id":amma["member"]["id"],
@@ -28,7 +28,7 @@ def test_search_ask_summary_digest_permission(fam):
     c, sai, ah, amma, bh, anna, ch = fam
     r = c.get("/family-ai/search", params={"q":"biryani"}, headers=ah).json()
     assert len(r["results"]) == 1 and r["results"][0]["sender"] == "Amma"
-    # isolation: Anna cannot find Sai-Amma private message
+    # isolation: Anna cannot find Krishna-Amma private message
     assert c.get("/family-ai/search", params={"q":"biryani"}, headers=ch).json()["results"] == []
     assert c.get("/family-ai/search", params={"q":"biryani"}).status_code == 401
     # relationship-aware ask with citations, extractive without key

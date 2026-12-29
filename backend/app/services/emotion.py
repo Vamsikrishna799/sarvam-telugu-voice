@@ -441,14 +441,14 @@ def _seed() -> dict:
         "replies": [{
             "id": "reply-example-1", "author_id": "sai",
             "kind": "text",
-            "original_text": "Example reply from Sai.",
+            "original_text": "Example reply from Krishna.",
             "language_code": "te-IN",
             "created_at": "2026-12-20T08:05:00+00:00",
             "fictional_demo": True,
         }],
         "sharing": _sharing(
             "amma", "members", ["sai", "sister"], None,
-            "So Sai and his sister can hear home whenever they "
+            "So Krishna and his sister can hear home whenever they "
             "would like."),
         "created_at": "2026-12-20T07:30:00+00:00",
         "fictional_demo": True,
@@ -457,7 +457,7 @@ def _seed() -> dict:
         "id": "collection-voices-from-home-example",
         "owner_id": "sai",
         "name": "Voices from home (example)",
-        "description": "Example collection of voices Sai keeps "
+        "description": "Example collection of voices Krishna keeps "
                        "close.",
         "message_ids": ["voice-amma-morning-example"],
         "sharing": _sharing("sai"),
@@ -474,7 +474,7 @@ def _seed() -> dict:
         "versions": [{
             "id": "version-example-1", "author_id": "sai",
             "title": "Festival morning at Thatha's house (example)",
-            "body": "Example memory in Sai's words: the radio, "
+            "body": "Example memory in Krishna's words: the radio, "
                     "the courtyard, and everyone together.",
             "status": "approved",
             "created_at": "2026-12-18T10:00:00+00:00",
@@ -490,7 +490,7 @@ def _seed() -> dict:
         "id": "draft-sai-private-example",
         "owner_id": "sai",
         "title": "Words I am still shaping (example)",
-        "body": "Private example draft. Only Sai can ever see this "
+        "body": "Private example draft. Only Krishna can ever see this "
                 "until he previews it and chooses to send it.",
         "language_code": "te-IN",
         "status": "private_draft",
@@ -579,7 +579,7 @@ def _seed() -> dict:
         "id": "conversation-sai-amma-example",
         "owner_id": "sai",
         "kind": "one_to_one",
-        "title": "Sai and Amma (example)",
+        "title": "Krishna and Amma (example)",
         "participant_ids": ["sai", "amma"],
         "messages": [{
             "id": "message-example-1", "author_id": "amma",

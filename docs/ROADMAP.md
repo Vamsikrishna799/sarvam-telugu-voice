@@ -47,5 +47,5 @@
 - [x] Vision letter/photo reading, Dictate + Batch long story,
       Own Voice consent/preview/delete
 - [ ] Guided family calls (Voice Agents setup-gated; upcoming only)
-- [ ] Live Sarvam verification with Sai's key on his laptop
-- [ ] GitHub push + public link + X post (only when Sai says)
+- [ ] Live Sarvam verification with Krishna's key on his laptop
+- [ ] GitHub push + public link + X post (only when Krishna says)

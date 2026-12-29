@@ -16,6 +16,6 @@ text; sidebar/main/context grid columns are strict with no spill-over.
 References inspected: Saath (clear Sarvam journey steps) and the original
 Anvaya GitHub Pages site (original painterly illustrations, preserved).
 Honest limits: identity/demo stores remain in-memory demo, not production
-auth; door opening is Sai's photograph environment with animated leaf crops
+auth; door opening is Krishna's photograph environment with animated leaf crops
 (Three.js identity layer retained), GPU smoothness and real-key voice/mic
-unverified on Sai's Windows Chrome. GitHub not pushed.
+unverified on Krishna's Windows Chrome. GitHub not pushed.

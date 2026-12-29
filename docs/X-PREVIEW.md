@@ -1,7 +1,7 @@
 # Anvaya — X preview (draft only, do not post yet)
 
 Canonical X account is not confirmed yet. Do not post or share a public
-link until Sai confirms the account. This is a caption draft only.
+link until Krishna confirms the account. This is a caption draft only.
 
 ## Caption draft (<=280 chars)
 
@@ -28,5 +28,5 @@ Built with Sarvam AI for the Call Family More track. #SarvamAI #BuildInPublic
    easier to communicate, understand one another, and preserve what matters."
 
 If no Sarvam key is connected, every simulated step is labelled Demo /
-Free Preview on screen. With Sai's own key connected through Unlock AI,
+Free Preview on screen. With Krishna's own key connected through Unlock AI,
 the same steps run live through Saaras, Mayura, Bulbul and Sarvam 105B.

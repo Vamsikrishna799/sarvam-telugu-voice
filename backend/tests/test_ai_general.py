@@ -10,7 +10,7 @@ class Fake(ai.Provider):
         return {"reply":"Hello from fake AI","model":self.model,"provider":self.name}
 
 def _member(c):
-    r=c.post("/p0/families",json={"family_name":"F","name":"Sai"})
+    r=c.post("/p0/families",json={"family_name":"F","name":"Krishna"})
     assert r.status_code==201,r.text
     return {"Authorization":"Bearer "+r.json()["token"]}
 

@@ -162,7 +162,7 @@ def test_voice_from_home_original_preserved_reply_and_collection():
         "media": {"filename": "hello.wav", "mime_type": "audio/wav",
                   "duration_seconds": 12},
         "recipient_ids": ["sai"],
-        "purpose": "So Sai can hear home.",
+        "purpose": "So Krishna can hear home.",
         "translated_text": "Supplied translation.",
         "target_language_code": "en-IN",
     }, status=201)
@@ -174,7 +174,7 @@ def test_voice_from_home_original_preserved_reply_and_collection():
     assert created["translations"][0]["live"] is False
     assert created["permission"]["owner_id"] == "amma"
     assert created["permission"]["approved_recipient_ids"] == ["sai"]
-    assert created["permission"]["purpose"] == "So Sai can hear home."
+    assert created["permission"]["purpose"] == "So Krishna can hear home."
     message_id = created["id"]
 
     # The recipient can listen and reply; a third person cannot
@@ -204,7 +204,7 @@ def test_voice_from_home_original_preserved_reply_and_collection():
         "Original words, exactly as said."
     assert len(updated["translations"]) == 2
 
-    # Collections: Sai keeps it close; the collection is private.
+    # Collections: Krishna keeps it close; the collection is private.
     collection = post("/emotion/collections",
                       {"owner_id": "sai", "name": "Home voices"},
                       status=201)
@@ -316,7 +316,7 @@ def test_memories_chronological_questions_and_version_approval():
     assert all(q["optional"] for q in questions["questions"])
     assert_no_ranking_or_guilt(questions)
 
-    # Sister's version waits for Sai's approval and is hidden from
+    # Sister's version waits for Krishna's approval and is hidden from
     # Amma meanwhile; the original version is never overwritten.
     added = post(f"/emotion/memories/{later['id']}/versions",
                  {"author_id": "sister",

@@ -12,7 +12,7 @@ def clients(tmp_path, monkeypatch):
 
 def test_two_device_voice_journey(clients, monkeypatch):
     a,b,out = clients
-    fam = a.post("/p0/families", json={"family_name":"Sai Family","name":"Sai","relationship":"Son","language_code":"en-IN"})
+    fam = a.post("/p0/families", json={"family_name":"Krishna Family","name":"Krishna","relationship":"Son","language_code":"en-IN"})
     assert fam.status_code==201, fam.text
     sai=fam.json(); ah={"Authorization":"Bearer "+sai["token"]}
     inv=a.post("/p0/invitations",json={},headers=ah); assert inv.status_code==201

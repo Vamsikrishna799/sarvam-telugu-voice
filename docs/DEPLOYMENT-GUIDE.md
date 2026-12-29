@@ -93,6 +93,6 @@ Optional local server key: copy `.env.example` to `.env` in `build-day2\` root a
 - **Port error on host:** start command must use host-provided `$PORT`; code has no default port reading.
 - **Voice upload rejected:** consent tick required; keep recordings short (size/mime validated).
 
-## Manual configuration only Sai can do
+## Manual configuration only Krishna can do
 
 Hosting account + persistent disk, domain/HTTPS, environment variables in host dashboard, Sarvam key entry there (never in chat), and the real two-device + real-key test.

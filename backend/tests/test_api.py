@@ -1,7 +1,7 @@
 """Day 2 API tests with a mocked Sarvam layer.
 
 No real key, no network: every Sarvam call is monkeypatched.
-Live Saaras/105B/Bulbul can only be proven with a real key on Sai's laptop.
+Live Saaras/105B/Bulbul can only be proven with a real key on Krishna's laptop.
 """
 
 import pytest

@@ -2,9 +2,9 @@
 No push/deploy/prod change done. Source: RELEASE-READINESS.md (191 tests).
 
 ## Ready?
-YES for hackathon deploy after Sai approval. NOT production for real families yet (live key/2-device/push/Postgres proof pending, Render free ephemeral).
+YES for hackathon deploy after Krishna approval. NOT production for real families yet (live key/2-device/push/Postgres proof pending, Render free ephemeral).
 
-## Manual config (Sai, dashboard only — never chat/commit)
+## Manual config (Krishna, dashboard only — never chat/commit)
 Render env:
 - SARVAM_API_KEY (optional; else visitor own-key)
 - ANVAYA_CORS_ORIGINS=https://vamsikrishna799.github.io

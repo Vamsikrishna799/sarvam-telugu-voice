@@ -79,7 +79,7 @@ def test_seed_is_extended_fictional_family():
         assert member["fictional_demo"] is True
     assert len(by_group["grandparent"]) == 2
     assert len(by_group["parent"]) == 2
-    # Two siblings: Sai himself and his sister.
+    # Two siblings: Krishna himself and his sister.
     assert {m["id"] for m in by_group["self"] + by_group["sibling"]} \
         == {"sai", "sister"}
     assert len(by_group["cousin"]) == 3
@@ -96,7 +96,7 @@ def test_seed_is_extended_fictional_family():
 
 def test_member_profile_and_unknown_member():
     sai = client.get("/family/members/sai").json()
-    assert sai["name"] == "Sai"
+    assert sai["name"] == "Krishna"
     assert client.get("/family/members/nobody").status_code == 404
 
 
@@ -188,8 +188,8 @@ def test_create_circle_and_add_member():
 # --- Items: personal vs shared, private never visible -------------------
 
 def test_private_items_never_visible_to_others_or_circles():
-    # Sister's private draft is invisible to Sai, to grandparents,
-    # and inside every circle Sai belongs to.
+    # Sister's private draft is invisible to Krishna, to grandparents,
+    # and inside every circle Krishna belongs to.
     for viewer in ("sai", "thatha", "cousin-ananya", "amma"):
         assert "item-sister-private-draft" not in {
             i["id"] for i in items_for(viewer)}
@@ -284,7 +284,7 @@ def test_personal_and_shared_contexts_are_separated():
     assert "item-thatha-radio-story" in shared_ids
     assert "item-uncle-tradition" in shared_ids
     # No one else's private item appears in either context, and
-    # Sai's own private item is not in the shared context.
+    # Krishna's own private item is not in the shared context.
     everything = str(context)
     assert "item-sister-private-draft" not in everything
     assert "item-sai-private-journal" not in str(
@@ -342,7 +342,7 @@ def test_revoke_for_everyone_and_for_one_recipient():
 
 
 def test_only_owner_explicit_share_moves_private_item():
-    # Until Sai shares it, his journal is his alone (checked above).
+    # Until Krishna shares it, his journal is his alone (checked above).
     # His explicit share action — and only that — makes it visible.
     shared = client.post(
         "/family/items/item-sai-private-journal/share", json={
@@ -354,7 +354,7 @@ def test_only_owner_explicit_share_moves_private_item():
         i["id"] for i in items_for("sister")}
     assert "item-sai-private-journal" not in {
         i["id"] for i in items_for("amma")}
-    # Someone else cannot share Sai's item for him.
+    # Someone else cannot share Krishna's item for him.
     assert client.post(
         "/family/items/item-sister-private-draft/share", json={
             "owner_id": "sai", "visibility_scope": "family",
@@ -432,7 +432,7 @@ def test_companion_suggestions_for_other_members():
     assert client.get(
         "/family/companion/suggestions",
         params={"member_id": "ghost"}).status_code == 404
-    # Default viewer is Sai.
+    # Default viewer is Krishna.
     default = client.get("/family/companion/suggestions").json()
     assert default["for_member_id"] == "sai"
 

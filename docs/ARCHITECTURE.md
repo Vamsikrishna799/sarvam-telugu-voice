@@ -84,7 +84,7 @@ not live AI, no background learning. Completing a mission/activity
 preserves a shared memory in the Time Capsule timeline. Elder Mode
 keeps full content with big zone labels in the jump nav.
 
-## Emotional enhancement without redesign (2026-12-26, Sai correction)
+## Emotional enhancement without redesign (2026-12-26, Krishna correction)
 Original clean Anvaya restored as foundation (header not fixed, original
 nav/palette/proportions). The 7 features + Our Little Traditions open as
 separate overlay views from compact home entries; homepage adds only one
@@ -118,7 +118,7 @@ The proven demo was ported into this main build (backup:
 `workspace/anvaya/backup-before-main-complete-20261226`). Original
 clean design, short homepage, Elder Mode full content with zero
 animations, 10 languages and heart cursor are preserved. Sample
-family son is Sai (never Rohith); model names stay in code/docs only.
+family son is Krishna (never Rohith); model names stay in code/docs only.
 
 - **Floating companion avatar**: cute house-heart family member
   (same avatar in the floating button and panel header), blinking

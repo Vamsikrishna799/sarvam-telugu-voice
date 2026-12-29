@@ -40,13 +40,13 @@ def test_vision_adapter_job_flow(monkeypatch):
             return {"job_id": "job-1", "status": "pending"}
         if path.endswith("/status"):
             return {"status": "completed"}
-        return {"blocks": [{"text": "Dear Sai,"},
+        return {"blocks": [{"text": "Dear Krishna,"},
                             {"text": "Amma is well."}]}
 
     monkeypatch.setattr(sarvam, "_http_json", fake_http)
     result = sarvam.read_letter_with_vision(b"img", "letter.jpg", "te-IN",
                                             api_key="k")
-    assert result["text"] == "Dear Sai,\nAmma is well."
+    assert result["text"] == "Dear Krishna,\nAmma is well."
     assert [c[1] for c in calls] == [
         "/doc-ai/v1/job/parse", "/doc-ai/v1/job/job-1/status",
         "/doc-ai/v1/job/job-1/results"]
@@ -86,14 +86,14 @@ def test_own_voice_adapters_and_urdu_rejected(monkeypatch):
         raise AssertionError(path)
 
     monkeypatch.setattr(sarvam, "_http_json", fake_http)
-    created = sarvam.create_own_voice(b"a", "v.wav", "Sai", "te-IN",
+    created = sarvam.create_own_voice(b"a", "v.wav", "Krishna", "te-IN",
                                       api_key="k")
     assert created["voice_id"] == "svc-1"
     assert sarvam.speak_own_voice("svc-1", "Hello", "te-IN",
                                   api_key="k") == b"wav"
     assert sarvam.delete_own_voice("svc-1", api_key="k")["deleted"]
     with pytest.raises(sarvam.SarvamLanguageUnsupported):
-        sarvam.create_own_voice(b"a", "v.wav", "Sai", "ur-IN", api_key="k")
+        sarvam.create_own_voice(b"a", "v.wav", "Krishna", "ur-IN", api_key="k")
     with pytest.raises(sarvam.SarvamLanguageUnsupported):
         sarvam.speak_own_voice("svc-1", "Hello", "ur-IN", api_key="k")
 
@@ -136,13 +136,13 @@ def test_vision_endpoint_consent_and_session(monkeypatch):
     monkeypatch.setattr(
         main, "read_letter_with_vision",
         lambda data, name, lang, api_key=None: {
-            "text": "Dear Sai", "language_code": lang})
+            "text": "Dear Krishna", "language_code": lang})
     r = client.post("/vision/read", headers=headers,
                     files={"file": ("l.jpg", b"img", "image/jpeg")},
                     data={"language_code": "te-IN",
                           "consent_confirmed": "true"})
     assert r.status_code == 200
-    assert r.json()["text"] == "Dear Sai" and r.json()["live"] is True
+    assert r.json()["text"] == "Dear Krishna" and r.json()["live"] is True
 
 
 def test_dictate_and_batch_endpoints(monkeypatch):
@@ -173,7 +173,7 @@ def test_own_voice_endpoints_consent_preview_delete(monkeypatch):
     headers = connect(monkeypatch)
     r = client.post("/voices/create", headers=headers,
                     files={"file": ("v.wav", b"a", "audio/wav")},
-                    data={"name": "Sai", "language_code": "te-IN",
+                    data={"name": "Krishna", "language_code": "te-IN",
                           "consent_confirmed": "false"})
     assert r.status_code == 403
     monkeypatch.setattr(
@@ -182,7 +182,7 @@ def test_own_voice_endpoints_consent_preview_delete(monkeypatch):
             "voice_id": "svc-9", "reference_text": "hi"})
     r = client.post("/voices/create", headers=headers,
                     files={"file": ("v.wav", b"a", "audio/wav")},
-                    data={"name": "Sai", "language_code": "te-IN",
+                    data={"name": "Krishna", "language_code": "te-IN",
                           "consent_confirmed": "true"})
     assert r.status_code == 200 and r.json()["voice_id"] == "svc-9"
     monkeypatch.setattr(main, "speak_own_voice",
