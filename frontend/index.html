@@ -86,7 +86,8 @@ html.anvaya-cursor-on *::-webkit-scrollbar-track{cursor:none !important}
 #anvayaCursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;
   width:0;height:0;opacity:0;transition:opacity .45s ease;will-change:transform}
 #anvayaCursor.is-visible{opacity:1}
-#anvayaCursor .ac-glow{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;
+#anvayaTrail{display:none!important}
+#anvayaCursor .ac-glow{display:none;position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(232,163,124,.48),rgba(232,185,110,.16) 58%,transparent 74%);
   animation:acBreath 3.6s ease-in-out infinite;transition:opacity .4s ease}
 body.evening #anvayaCursor .ac-glow{background:radial-gradient(closest-side,rgba(240,172,130,.55),rgba(240,196,120,.18) 58%,transparent 74%)}
@@ -107,7 +108,7 @@ body.elder #anvayaCursor .ac-voice-bar{animation-duration:4.5s}
 #anvayaCursor.is-down .ac-scale{transform:translateY(2px) scale(calc(.82*var(--ac-base)));transition-duration:.13s}
 /* soft floating shadow beneath — shifts and stretches with motion (JS vars),
    grows softer as the heart lifts on hover */
-#anvayaCursor .ac-shadow{position:absolute;left:-17px;top:19px;width:34px;height:11px;border-radius:50%;
+#anvayaCursor .ac-shadow{display:none;position:absolute;left:-17px;top:19px;width:34px;height:11px;border-radius:50%;
   --shadow-o:.42;--shadow-lift:1;opacity:var(--shadow-o);pointer-events:none;
   background:radial-gradient(closest-side,rgba(96,54,28,.55),rgba(96,54,28,.18) 62%,transparent 78%);
   transition:opacity .35s ease;
@@ -6080,6 +6081,8 @@ function frame(now){
   elderStatic=false;
   var tx=mx,ty=my;
   cx+=(tx-cx)*0.045;cy+=(ty-cy)*0.045;
+  if(now-(window.__anvayaLastMove||0)>1200&&Math.abs(tx-cx)<0.002&&Math.abs(ty-cy)<0.002){
+    setTimeout(function(){requestAnimationFrame(frame)},400);return;}
   var vh=window.innerHeight,sy=window.scrollY||window.pageYOffset;
   cards.forEach(function(c){
     var top=c.el.offsetTop,h=c.el.offsetHeight;
@@ -6159,6 +6162,8 @@ function frame(now){
     setTimeout(function(){requestAnimationFrame(frame)},500);return;}
   elderStatic=false;
   cx+=(mx-cx)*0.045;cy+=(my-cy)*0.045;
+  if(now-(window.__anvayaLastMove||0)>1200&&Math.abs(mx-cx)<0.002&&Math.abs(my-cy)<0.002){
+    setTimeout(function(){requestAnimationFrame(frame)},400);return;}
   var vh=window.innerHeight;frameNo++;
   var measure=(frameNo%6===1); /* PERF: layout reads 10x/s, not 60x/s */
   var anyNear=false;
@@ -6331,12 +6336,9 @@ function frame(now){
     (1+squash).toFixed(3)+","+(1-squash*0.75).toFixed(3)+")";
   /* light slides over the clay surface; the shadow trails behind.
      PERF: write custom props only when the rounded value changes. */
-  setProp("--spec-x",clamp(vx*0.5,-4,4).toFixed(1)+"px");
-  setProp("--spec-y",clamp(vy*0.45,-3.4,3.4).toFixed(1)+"px");
-  setProp("--shadow-x",clamp(-vx*1.1,-10,10).toFixed(1)+"px");
-  setProp("--shadow-s",(1+Math.min(speed*0.025,0.35)).toFixed(2));
+  /* perf: no per-frame custom-property writes (style recalc) */
   cursor.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
-  if(!reduced)stitch(x,y);
+  /* perf: trail removed — it forced a full-screen canvas repaint */
   /* keep the handwritten label on-screen near edges */
   var side=(x>window.innerWidth-150?"L":"")+(y>window.innerHeight-90?"U":"");
   if(side!==labelSide){
@@ -6366,7 +6368,7 @@ function frame(now){
   if(now-lastMove>220&&!points.length&&settled){rafId=null;return;}
   rafId=requestAnimationFrame(frame);
 }
-function stitch(nx,ny){
+function stitch(nx,ny){return; /* perf: trail off */
   if(!hasDot){lastDotX=nx;lastDotY=ny;hasDot=true;return;}
   var dx=nx-lastDotX,dy=ny-lastDotY;
   if(dx*dx+dy*dy>=484){ /* a stitch every ~22px of travel (perf) */
@@ -6467,7 +6469,7 @@ document.addEventListener("pointermove",function(e){
   if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
   var wasActive=active;
   if(!active){activate(e.clientX,e.clientY);if(!active)return;}
-  tx=e.clientX;ty=e.clientY;lastMove=performance.now();
+  tx=e.clientX;ty=e.clientY;lastMove=performance.now();window.__anvayaLastMove=lastMove;
   x=px=tx;y=py=ty;
   cursor.style.transform="translate3d("+tx+"px,"+ty+"px,0)";
   if(active&&!rafId)rafId=requestAnimationFrame(frame);
@@ -15162,7 +15164,7 @@ var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 var reduced=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(!fine||reduced)return;
 var light=document.createElement("div");light.id="anvayaPointerLight";
-light.setAttribute("aria-hidden","true");document.body.appendChild(light);
+light.setAttribute("aria-hidden","true");light.style.display="none";document.body.appendChild(light);
 var raf=0,last=null,scrolling=false,scrollTimer=0;
 window.addEventListener("scroll",function(){
   scrolling=true;document.body.classList.remove("pointer-light-on");
@@ -17675,6 +17677,7 @@ var fine=window.matchMedia("(hover: hover) and (pointer: fine)");
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
 var lastT=0,lastX=0,lastY=0;
 document.addEventListener("pointermove",function(e){
+ return; /* perf: sparkles off */
  if(!fine.matches||reduced.matches||document.body.classList.contains("elder"))return;
  var now=performance.now();
  if(now-lastT<110||Math.hypot(e.clientX-lastX,e.clientY-lastY)<22)return;
